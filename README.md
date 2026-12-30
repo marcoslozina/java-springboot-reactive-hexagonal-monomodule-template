@@ -1,147 +1,96 @@
-# 🚀 Reactive Microservice Template (Mono-Module)
+# Reactive Microservice Template (single module)
 
-## 📊 Project Health
+> **A starting point for a reactive Spring Boot service:** Java 21, WebFlux, hexagonal packages checked by ArchUnit, JWT security by role, and a CI that publishes coverage and SonarCloud results as badges.
+
 [![CI](https://github.com/marcoslozina/java-springboot-reactive-hexagonal-monomodule-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marcoslozina/java-springboot-reactive-hexagonal-monomodule-template/actions/workflows/ci.yml)
 ![Coverage](https://img.shields.io/endpoint?url=https://marcoslozina.github.io/java-springboot-reactive-hexagonal-monomodule-template/coverage.json&cacheSeconds=30)
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=marcoslozina_java-springboot-reactive-hexagonal-monomodule-template&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=marcoslozina_java-springboot-reactive-hexagonal-monomodule-template)
-![Dependabot](https://img.shields.io/badge/dependabot-active-brightgreen.svg)
 ![Vulnerabilities](https://img.shields.io/endpoint?url=https://marcoslozina.github.io/java-springboot-reactive-hexagonal-monomodule-template/security.json&cacheSeconds=60)
-[![Last Release](https://img.shields.io/github/release/marcoslozina/java-springboot-reactive-hexagonal-monomodule-template.svg?label=Release&cacheSeconds=10)](https://github.com/marcoslozina/java-springboot-reactive-hexagonal-monomodule-template/releases)
-![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-## 🌟 Overview
+[![Release](https://img.shields.io/github/release/marcoslozina/java-springboot-reactive-hexagonal-monomodule-template.svg?label=release)](https://github.com/marcoslozina/java-springboot-reactive-hexagonal-monomodule-template/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Production-grade reactive microservice template built with Spring Boot 3.2, based on Hexagonal Architecture, designed with Java 21 and WebFlux for cloud-native environments.
+![Java 21](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F?logo=springboot&logoColor=white)
+![WebFlux](https://img.shields.io/badge/WebFlux-reactive-6DB33F)
+![Gradle](https://img.shields.io/badge/Gradle-Kotlin%20DSL-02303A?logo=gradle&logoColor=white)
+![ArchUnit](https://img.shields.io/badge/ArchUnit-architecture%20tests-blue)
+![SonarCloud](https://img.shields.io/badge/SonarCloud-F3702A?logo=sonarcloud&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
-## ✨ Architecture Benefits
+### At a glance
 
-- 🧱 Strict modular boundaries
-- ↔️ Clear dependency flow: `domain ← application ← adapters`
-- 🧪 Independent testability per layer
-- 🚀 Parallel builds per module
-- 🔒 Isolated security configurations
+| | |
+|---|---|
+| **Runtime** | Java 21, Spring Boot 3.5, WebFlux (non-blocking) |
+| **Architecture** | Hexagonal packages: `domain`, `adapters/in/rest`, `config`; the dependency rules are ArchUnit tests |
+| **Security** | OAuth2 resource server (JWT). `/public/**` is open, `/secure/**` needs `ROLE_USER`, `/admin/**` needs `ROLE_ADMIN`. The `local` profile opens everything for development |
+| **Operations** | Actuator `health` and `metrics`, Prometheus via Micrometer, JSON logs with Logstash Logback, OpenAPI UI |
+| **Quality** | JaCoCo coverage, Checkstyle, SonarCloud quality gate, coverage and vulnerability badges published to GitHub Pages |
+| **Releases** | Release Please (semantic versions and `CHANGELOG.md`); Dependabot weekly |
 
-## 🛠️ Tech Stack
+## Quick start
 
-### Core Framework
-
-| Component      | Version | Module         |
-|----------------|---------|----------------|
-| Java           | 21      | All            |
-| Spring Boot    | 3.5.3   | Infrastructure |
-| Spring WebFlux | 3.5.3   | Adapters:In    |
-| Gradle (KTS)   | 8.12    | Root           |
-
-### Persistence
-
-| Component  | Version | Module       |
-|------------|---------|--------------|
-| R2DBC      | 3.2.5   | Adapters:Out |
-| Flyway     | 9.22.3  | Adapters:Out |
-
-### Observability
-
-| Component        | Version | Module         |
-|------------------|---------|----------------|
-| Micrometer       | 1.15.0  | Infrastructure |
-| Logstash Logback | 8.1     | Shared         |
-| SonarCloud       | Latest  | CI/CD          |
-
-### Security
-
-| Component        | Version | Use                          |
-|------------------|---------|-------------------------------|
-| Dependabot       | Latest  | Dependency updates             |
-| GitHub Security  | Latest  | Vulnerability alerts           |
-| OWASP DC         | 8.4.1   | CI/CD scanning                 |
-
-## 🔄 CI/CD Pipeline
-
-![CI/CD Diagram](docs/images/cicd-diagram.png)
-
-### 🔧 Pipeline Stages
-
-- **Parallel Build**: Independent compilation per module
-- **Security Scan**:
-    - OWASP Dependency Check
-    - CodeQL Analysis
-    - Dependabot alerts
-- **Testing**:
-    - Unit tests (per layer)
-    - Integration tests (Testcontainers)
-    - Architecture tests (ArchUnit)
-- **Quality Gate**:
-    - SonarCloud analysis
-    - Coverage enforcement (80% minimum)
-- **Release**:
-    - Automatic semantic versioning
-    - CHANGELOG generation
-    - Artifact publication
-
-## 🔍 Quality and Security Tooling
-
-### 🔒 Automated Security
-
-- **Dependabot**: Daily updates for vulnerable dependencies
-- **GitHub Security Alerts**: Continuous vulnerability (CVE) monitoring
-- **OWASP Dependency Check**: CI scanning with HTML report
-- **CodeQL**: Static analysis for code vulnerabilities
-
-### 📊 Code Quality
-
-- **SonarCloud**:
-    - Continuous static analysis
-    - Custom rules for hexagonal architecture
-    - Quality gate with custom metrics
-- **Release Please**:
-    - Automated semantic releases
-    - `CHANGELOG.md` generation
-    - Conventional commits handling
-
-## 🚀 Getting Started
-
-### 🔧 Development Commands
+Needs JDK 21. The Gradle wrapper downloads Gradle itself.
 
 ```bash
-# Run with live reload
-./gradlew :infrastructure:bootRun --continuous
-
-# Run local security scan
-./gradlew dependencyCheckAnalyze
-
-# Generate report for SonarCloud
-./gradlew jacocoRootReport sonarqube
-
-# Check for vulnerable dependencies
-./gradlew dependencyUpdates -Drevision=release
+git clone https://github.com/marcoslozina/java-springboot-reactive-hexagonal-monomodule-template && cd java-springboot-reactive-hexagonal-monomodule-template
+./gradlew test                                          # unit, architecture and security tests
+SPRING_PROFILES_ACTIVE=local ./gradlew bootRun          # http://localhost:8081
+curl -s localhost:8081/public/hello
 ```
 
-## 🔍 Security Workflow
+OpenAPI UI: http://localhost:8081/swagger-ui.html. Outside the `local` profile, `/secure/hello` and `/admin/hello` need a JWT with the right role.
 
-![Security Workflow](docs/images/security-diagram.png)
+To start your own service from it, follow [`INIT_TEMPLATE.md`](INIT_TEMPLATE.md).
 
-## 🛡️ Security Policies
+## Project layout
 
-- Automatic daily dependency scanning
-- Merge blocking on critical vulnerabilities
-- 2-approval requirement for major updates
-- Slack notifications for security alerts
+```text
+src/main/java/com/company/project/templateservice/
+├── Application.java
+├── adapters/in/rest/      # PublicController, SecureController, AdminController
+├── config/                # SecurityConfig (JWT + roles), LocalSecurityConfig (profile "local")
+└── domain/                # business logic, no framework dependencies
+src/test/java/.../
+├── architecture/          # HexagonalArchitectureTest (ArchUnit)
+├── controller/            # WebFlux controller tests per role
+├── config/ integration/   # security configuration and end-to-end security tests
+```
 
-## ☕ Donations
+Profiles: `local`, `dev`, `uat`, `prod` (`src/main/resources/config/`).
 
-If this project or the book was useful to you, you can support its development with a donation. Your support helps maintain and improve this kind of educational content.
+## CI/CD
 
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/codefuel)
-[![PayPal](https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=4TYGJ5S8CLX8J)
+| Workflow | What it does |
+|---|---|
+| `ci.yml` | `./gradlew clean build jacocoTestReport`, SonarCloud analysis, then publishes `coverage.json` and `security.json` to `gh-pages` for the badges |
+| `release-please.yml` | Opens release PRs from conventional commits and tags releases |
+| `upload-jar.yml` | Attaches the built JAR to a release |
+| Dependabot | Weekly updates for Gradle and GitHub Actions |
 
-- ☕ [Buy Me a Coffee](https://buymeacoffee.com/codefuel)
-- 💳 [PayPal Donate](https://www.paypal.com/donate/?hosted_button_id=4TYGJ5S8CLX8J)
+A local OWASP Dependency-Check scan is available with `./run-dependency-check.sh`.
 
----
+## Tech stack
 
-## 📜 License
+| Area | Tools |
+|---|---|
+| Language and runtime | Java 21, Spring Boot 3.5, Spring WebFlux |
+| Security | Spring Security, OAuth2 resource server (JWT) |
+| API docs | springdoc-openapi (WebFlux UI) |
+| Observability | Spring Boot Actuator, Micrometer + Prometheus, Logstash Logback encoder |
+| Build | Gradle (Kotlin DSL, `buildSrc` for versions) |
+| Tests and quality | JUnit 5, ArchUnit, JaCoCo, Checkstyle, SonarCloud |
+| Delivery | GitHub Actions, Release Please, Dependabot, Docker Compose, Argo CD manifests (`argocd/`) |
 
-This project is licensed under the MIT license. See `LICENSE` for details.
+## Support
 
-## 🔍 Security Policy
+If this template or the book was useful to you, you can support it:
+[Buy Me a Coffee](https://buymeacoffee.com/codefuel) · [PayPal](https://www.paypal.com/donate/?hosted_button_id=4TYGJ5S8CLX8J)
 
-To report security vulnerabilities, please refer to our Security Policy and use GitHub Security Advisories. All vulnerabilities will be investigated within 24 hours.
+## Security
+
+Report vulnerabilities through [GitHub Security Advisories](https://github.com/marcoslozina/java-springboot-reactive-hexagonal-monomodule-template/security/advisories/new).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
